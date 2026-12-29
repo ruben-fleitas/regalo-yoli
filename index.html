@@ -17,13 +17,13 @@ h1{font-size:clamp(42px,8vw,78px);font-weight:normal;line-height:1.04;margin:18p
 .btn{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(90deg,#d78bb4,#a99be0);color:white;box-shadow:0 8px 24px #c99aba55;transition:.2s}.btn:hover{transform:translateY(-2px)}
 .heart{font-size:30px;animation:beat 1.6s infinite}@keyframes beat{50%{transform:scale(1.16)}}
 .section{padding:65px 0}.section-title{text-align:center;font-size:clamp(30px,5vw,44px);font-weight:normal;color:#a85484;margin:0 0 12px}.intro{text-align:center;line-height:1.7;max-width:650px;margin:0 auto 32px;font-size:18px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.photo{background:#fff;padding:10px 10px 22px;border-radius:14px;box-shadow:0 8px 28px #93799b20;transform:rotate(var(--rot));transition:.25s}.photo:hover{transform:rotate(0) scale(1.03);z-index:2}.photo img{width:100%;height:290px;object-fit:cover;border-radius:8px;display:block}.photo p{text-align:center;margin:12px 0 0;font-size:15px;font-style:italic}
+ .carousel{position:relative;max-width:820px;margin:0 auto;padding:0 48px}.slides-window{overflow:hidden;border-radius:18px}.slides-track{display:flex;transition:transform .35s ease}.slide{flex:0 0 100%;padding:10px;background:#fff;border-radius:18px;box-shadow:0 8px 28px #93799b20}.slide img{width:100%;height:min(68vh,560px);object-fit:contain;display:block;border-radius:10px;background:#fdf8fc}.gallery-btn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:#c88ab3;color:white;font-size:30px;line-height:1;box-shadow:0 5px 18px #c99aba55}.gallery-btn.prev{left:0}.gallery-btn.next{right:0}.gallery-dots{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}.gallery-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#d7c4d8}.gallery-dots button.active{background:#a85484;transform:scale(1.3)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.memory{padding:25px;border-radius:22px;background:#ffffffa8;border:1px solid #fff;box-shadow:0 10px 30px #b89ab51c;text-align:center}.memory .emoji{font-size:30px}.memory h3{font-weight:normal;font-size:22px;color:#a85484}.memory p{line-height:1.7;font-size:16px}
 .letterbox{max-width:720px;margin:auto;background:#fffafc;border:1px solid #f2d6e5;border-radius:25px;padding:clamp(25px,5vw,48px);box-shadow:0 15px 45px #b99bb82b}.letterbox p{font-size:18px;line-height:1.9}.sign{text-align:right;font-style:italic;font-size:24px;color:#a85484}
 .final{text-align:center;padding:70px 15px 90px}.final h2{font-size:clamp(32px,6vw,52px);font-weight:normal;color:#a85484}.footer{text-align:center;padding:25px;font:12px Arial,sans-serif;color:#9c8298}
 .hidden{display:none}.reveal{animation:fade .7s}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(max-width:700px){.wrap{padding:16px}.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.photo img{height:230px}.cards{grid-template-columns:1fr}.section{padding:45px 0}.hero{min-height:85vh}}
-@media(max-width:420px){.gallery{grid-template-columns:1fr 1fr}.photo img{height:190px}.photo{padding:7px 7px 16px}}
+@media(max-width:700px){.wrap{padding:16px}.carousel{padding:0 34px}.slide{padding:7px}.slide img{height:58vh}.gallery-btn{width:32px;height:32px;font-size:24px}.cards{grid-template-columns:1fr}.section{padding:45px 0}.hero{min-height:85vh}}
+@media(max-width:420px){.carousel{padding:0 30px}.slide img{height:52vh}}
 </style>
 </head>
 <body>
@@ -34,7 +34,7 @@ h1{font-size:clamp(42px,8vw,78px);font-weight:normal;line-height:1.04;margin:18p
     <div class="eyebrow">Un pequeño regalo hecho con mucho amor</div>
     <h1>Feliz cumpleaños,<br><span>Yoli</span></h1>
     <p class="subtitle">Hoy quería regalarte algo distinto… un rinconcito de internet que guarda un poquito de todo lo lindo que compartimos.</p>
-    <button class="btn" onclick="document.querySelector('#recuerdos').scrollIntoView({behavior:'smooth'})">Abrí tu regalo ♡</button>
+    <button class="btn" onclick="document.querySelector('#musica').scrollIntoView({behavior:'smooth'})">Abrí tu regalo ♡</button>
   </div>
 </header>
 
@@ -56,29 +56,43 @@ h1{font-size:clamp(42px,8vw,78px);font-weight:normal;line-height:1.04;margin:18p
 </section>
 
 <section class="section" id="recuerdos">
-  <h2 class="section-title">Nuestros pequeños grandes momentos</h2>
-  <p class="intro">No hace falta que cada momento sea extraordinario. A veces, lo más lindo es simplemente estar juntos, reírnos y guardar una foto para recordar.</p>
-  <div class="gallery" id="gallery">
-    <div class="photo" style="--rot:-1deg"><img src="images/foto-01.jpg" alt="Un recuerdo juntos"><p>Una de nuestras primeras sonrisas ♡</p></div>
-    <div class="photo" style="--rot:1.2deg"><img src="images/foto-02.jpg" alt="Una salida juntos"><p>Compartiendo algo rico y una película</p></div>
-    <div class="photo" style="--rot:-.8deg"><img src="images/foto-03.webp" alt="Un momento al aire libre"><p>Un día lindo, con vos más lindo todavía</p></div>
-    <div class="photo" style="--rot:1deg"><img src="images/foto-04.jpg" alt="Una selfie juntos"><p>Vos haciendo de cada salida un recuerdo</p></div>
-    <div class="photo" style="--rot:-1.3deg"><img src="images/foto-05.png" alt="Una foto juntos"><p>Mi compañera de aventuras</p></div>
-    <div class="photo" style="--rot:.7deg"><img src="images/foto-06.png" alt="Una foto abrazados"><p>Esos momentos que quisiera pausar</p></div>
-    <div class="photo" style="--rot:-.6deg"><img src="images/foto-07.png" alt="Una foto cariñosa"><p>Tu risa siempre mejora mi día</p></div>
-    <div class="photo" style="--rot:1.4deg"><img src="images/foto-08.jpg" alt="Un recuerdo especial"><p>Un abrazo que dice mucho</p></div>
-    <div class="photo" style="--rot:-1deg"><img src="images/foto-09.jpg" alt="Una salida especial"><p>Juntos entre música y momentos inolvidables</p></div>
-    <div class="photo" style="--rot:.6deg"><img src="images/foto-10.jpg" alt="Un momento divertido"><p>Y muchas más historias por vivir…</p></div>
+  <h2 class="section-title">Nuestros momentos ♡</h2>
+  <p class="intro">Algunos momentos capturados de lindos momentos compartidos… y de muchos más que vendrán. ❤️</p>
+  <div class="carousel" id="gallery" aria-label="Galería de fotos">
+    <button class="gallery-btn prev" type="button" aria-label="Foto anterior" onclick="moveGallery(-1)">‹</button>
+    <div class="slides-window"><div class="slides-track">
+    <div class="slide"><img src="images/foto-01.jpg" alt="Recuerdo compartido 1"></div>
+    <div class="slide"><img src="images/foto-02.jpg" alt="Recuerdo compartido 2"></div>
+    <div class="slide"><img src="images/foto-03.webp" alt="Recuerdo compartido 3"></div>
+    <div class="slide"><img src="images/foto-04.jpg" alt="Recuerdo compartido 4"></div>
+    <div class="slide"><img src="images/foto-05.png" alt="Recuerdo compartido 5"></div>
+    <div class="slide"><img src="images/foto-06.png" alt="Recuerdo compartido 6"></div>
+    <div class="slide"><img src="images/foto-07.png" alt="Recuerdo compartido 7"></div>
+    <div class="slide"><img src="images/foto-08.jpg" alt="Recuerdo compartido 8"></div>
+    <div class="slide"><img src="images/foto-09.jpg" alt="Recuerdo compartido 9"></div>
+    <div class="slide"><img src="images/foto-10.jpeg" alt="Recuerdo compartido 10"></div>
+    <div class="slide"><img src="images/foto-11.jpeg" alt="Recuerdo compartido 11"></div>
+    <div class="slide"><img src="images/foto-12.jpeg" alt="Recuerdo compartido 12"></div>
+    <div class="slide"><img src="images/foto-13.jpeg" alt="Recuerdo compartido 13"></div>
+    <div class="slide"><img src="images/foto-14.jpeg" alt="Recuerdo compartido 14"></div>
+    <div class="slide"><img src="images/foto-15.jpeg" alt="Recuerdo compartido 15"></div>
+    </div></div>
+    <button class="gallery-btn next" type="button" aria-label="Foto siguiente" onclick="moveGallery(1)">›</button>
   </div>
+  <div class="gallery-dots" id="galleryDots" aria-label="Elegir foto"></div>
 </section>
 
-<section class="section">
-  <h2 class="section-title">Lo que me gusta de nosotros</h2>
-  <p class="intro">Si tuviera que elegir, no elegiría una sola foto. Elegiría todas las pequeñas cosas que hacen que estar con vos sea especial.</p>
-  <div class="cards">
-    <article class="memory"><div class="emoji">🌷</div><h3>Tu forma de ser</h3><p>Me encanta descubrir tus formas, tus ocurrencias y esos detalles que te hacen ser vos.</p></article>
-    <article class="memory"><div class="emoji">✨</div><h3>Lo que compartimos</h3><p>Las salidas, las charlas, las risas y hasta los momentos simples que se vuelven recuerdos.</p></article>
-    <article class="memory"><div class="emoji">💗</div><h3>Lo que viene</h3><p>Me ilusiona seguir conociéndote, acompañarte y sumar un montón de momentos lindos a nuestra historia.</p></article>
+<section class="section" id="carta">
+  <h2 class="section-title">Una carta para vos ♡</h2>
+  <div class="letterbox">
+    <p>Feliz cumpleaños, mi amor.</p>
+    <p>Me gusta conocerte cada día un poco más, compartir momentos, reírnos, escuchar música juntos y descubrir todas esas pequeñas cosas que hacen que estar con vos sea especial.</p>
+    <p>Admiro lo sincera, empática y cariñosa que sos, tu inteligencia y esa forma tan linda y divertida que tenés de hacerme reír. Me encanta que podamos disfrutar tanto de las cosas sencillas, porque con vos hasta los planes más tranquilos se vuelven momentos especiales.</p>
+    <p>No sé si siempre encuentro las palabras adecuadas para decirte lo que siento, pero quiero que sepas que me hace muy feliz tenerte en mi vida y que valoro mucho todo lo que estamos compartiendo.</p>
+    <p>Espero que este nuevo año para vos venga lleno de cosas lindas, sueños que puedas cumplir, momentos que te hagan feliz y muchas razones para sonreír. Que nunca te falten amor, paz y personas que te hagan bien.</p>
+    <p>Preparé estos regalos pensando en vos, y espero que cada detalle te saque una sonrisa y te recuerde lo especial que sos.</p>
+    <p>Te quiero mucho. ❤️</p>
+    <div class="sign">Feliz cumpleaños, Yoli ♡</div>
   </div>
 </section>
 
@@ -97,10 +111,10 @@ h1{font-size:clamp(42px,8vw,78px);font-weight:normal;line-height:1.04;margin:18p
 <section class="final">
   <div class="heart">💗</div>
   <h2>Esta historia recién empieza…</h2>
-  <p class="intro">Feliz cumpleaños, Yoli.<br>Que la vida te regale tantas cosas lindas como las que vos merecés.</p>
+  <p class="intro">“El Señor te bendiga y te guarde; el Señor haga resplandecer su rostro sobre ti y tenga de ti misericordia; el Señor alce sobre ti su rostro y te conceda paz.”<br><em>Números 6:24-26</em></p>
   <button class="btn" onclick="showSurprise()">Una última sorpresa ✨</button>
   <div id="surprise" class="hidden reveal">
-    <p style="font-size:24px;line-height:1.7">Si pudiera pedir algo hoy,<br>sería seguir coleccionando momentos con vos. ❤️</p>
+    <p style="font-size:24px;line-height:1.7">Que Dios te acompañe siempre, cuide tu corazón y guíe cada uno de tus pasos. Feliz cumpleaños, hermosa. ❤️</p>
     <p style="font-size:14px">Con amor, Rubén</p>
   </div>
 </section>
@@ -108,6 +122,17 @@ h1{font-size:clamp(42px,8vw,78px);font-weight:normal;line-height:1.04;margin:18p
 <div class="footer">Hecho con amor, para Yoli ♡</div>
 <script>
 function showSurprise(){const s=document.getElementById('surprise');s.classList.remove('hidden');s.scrollIntoView({behavior:'smooth',block:'center'});}
+let galleryIndex=0;
+const galleryTrack=document.querySelector('.slides-track');
+const gallerySlides=[...document.querySelectorAll('.slide')];
+const galleryDots=document.getElementById('galleryDots');
+gallerySlides.forEach((_,i)=>{const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','Ver foto '+(i+1));dot.addEventListener('click',()=>goGallery(i));galleryDots.appendChild(dot);});
+function goGallery(i){galleryIndex=(i+gallerySlides.length)%gallerySlides.length;galleryTrack.style.transform=`translateX(-${galleryIndex*100}%)`;[...galleryDots.children].forEach((d,j)=>d.classList.toggle('active',j===galleryIndex));}
+function moveGallery(step){goGallery(galleryIndex+step);}
+goGallery(0);
+let touchStartX=0;
+document.querySelector('.slides-window').addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;},{passive:true});
+document.querySelector('.slides-window').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>45)moveGallery(dx<0?1:-1);},{passive:true});
 </script>
 </body>
 </html>
