@@ -1,18 +1,15 @@
-# Regalo digital para Yoli 💗
+# Regalo digital para Yoli
 
-Página romántica responsive hecha con HTML, CSS y JavaScript, lista para publicar con GitHub Pages.
+Página romántica de cumpleaños con galería de 10 fotos, recuerdos, carta, canción de Airbag y sorpresa final.
 
-## Publicar
-1. Crear un repositorio público en GitHub (por ejemplo `regalo-yoli`).
-2. Subir `index.html` y la carpeta `images` a la raíz del repositorio.
-3. En GitHub: **Settings → Pages → Deploy from a branch**.
-4. Seleccionar `main` y `/root`, guardar.
-5. GitHub te dará un enlace público a la página.
+## Publicar en GitHub Pages
+1. Subí `index.html`, este README y la carpeta `images` completa a la raíz del repositorio.
+2. En Settings > Pages, elegí `Deploy from a branch`, branch `main` y folder `/ (root)`.
+3. Guardá los cambios y esperá unos minutos a que GitHub Pages publique.
 
-## Cambiar fotos o textos
-- Reemplazar archivos de la carpeta `images` conservando el mismo nombre, o editar los `src` de las imágenes en `index.html`.
-- Editar los textos de cada foto, los recuerdos y la carta directamente en `index.html`.
-- Se puede sumar o quitar cualquier bloque de foto duplicando o borrando un bloque `<div class="photo">...</div>`.
+## Editar
+- Textos y diseño: `index.html`.
+- Fotos: reemplazá los archivos de `images` manteniendo sus nombres, o actualizá las rutas en `index.html`.
+- Música: el botón abre una búsqueda de YouTube para “Airbag - Nunca te olvides”.
 
-## Nota
-La carta y los textos son una primera versión editable; conviene personalizarlos con frases y recuerdos propios antes de compartir.
+La página no incluye audio incrustado; el botón abre YouTube para evitar problemas de reproducción automática y licencias.

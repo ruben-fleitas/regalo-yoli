@@ -20,7 +20,6 @@ h1{font-size:clamp(42px,8vw,78px);font-weight:normal;line-height:1.04;margin:18p
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.photo{background:#fff;padding:10px 10px 22px;border-radius:14px;box-shadow:0 8px 28px #93799b20;transform:rotate(var(--rot));transition:.25s}.photo:hover{transform:rotate(0) scale(1.03);z-index:2}.photo img{width:100%;height:290px;object-fit:cover;border-radius:8px;display:block}.photo p{text-align:center;margin:12px 0 0;font-size:15px;font-style:italic}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.memory{padding:25px;border-radius:22px;background:#ffffffa8;border:1px solid #fff;box-shadow:0 10px 30px #b89ab51c;text-align:center}.memory .emoji{font-size:30px}.memory h3{font-weight:normal;font-size:22px;color:#a85484}.memory p{line-height:1.7;font-size:16px}
 .letterbox{max-width:720px;margin:auto;background:#fffafc;border:1px solid #f2d6e5;border-radius:25px;padding:clamp(25px,5vw,48px);box-shadow:0 15px 45px #b99bb82b}.letterbox p{font-size:18px;line-height:1.9}.sign{text-align:right;font-style:italic;font-size:24px;color:#a85484}
-.music-card{max-width:650px;margin:28px auto 0;padding:26px;border-radius:24px;background:linear-gradient(135deg,#fffafc,#f2edff);border:1px solid #eadcf4;box-shadow:0 12px 35px #b99bb82b;text-align:center}.music-card .note{font-size:34px;color:#9b80bc}.music-card h3{font-weight:normal;font-size:24px;color:#a85484;margin:10px 0}.music-card p{font-size:16px;line-height:1.7}.music-link{display:inline-block;text-decoration:none;border-radius:999px;padding:12px 20px;background:#a99be0;color:white;margin-top:8px;font:14px Arial,sans-serif}.music-foot{font-size:12px!important;letter-spacing:.12em;text-transform:uppercase;color:#9c8298}
 .final{text-align:center;padding:70px 15px 90px}.final h2{font-size:clamp(32px,6vw,52px);font-weight:normal;color:#a85484}.footer{text-align:center;padding:25px;font:12px Arial,sans-serif;color:#9c8298}
 .hidden{display:none}.reveal{animation:fade .7s}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:700px){.wrap{padding:16px}.gallery{grid-template-columns:repeat(2,1fr);gap:12px}.photo img{height:230px}.cards{grid-template-columns:1fr}.section{padding:45px 0}.hero{min-height:85vh}}
@@ -34,7 +33,7 @@ h1{font-size:clamp(42px,8vw,78px);font-weight:normal;line-height:1.04;margin:18p
     <div class="heart">♡</div>
     <div class="eyebrow">Un pequeño regalo hecho con mucho amor</div>
     <h1>Feliz cumpleaños,<br><span>Yoli</span></h1>
-    <p class="subtitle">Hoy quería regalarte algo distinto… un rinconcito de internet que guarda un poquito de todo lo lindo que compartimos, con fotos, recuerdos y una canción que me hace pensar en vos.</p>
+    <p class="subtitle">Hoy quería regalarte algo distinto… un rinconcito de internet que guarda un poquito de todo lo lindo que compartimos.</p>
     <button class="btn" onclick="document.querySelector('#recuerdos').scrollIntoView({behavior:'smooth'})">Abrí tu regalo ♡</button>
   </div>
 </header>
@@ -44,29 +43,16 @@ h1{font-size:clamp(42px,8vw,78px);font-weight:normal;line-height:1.04;margin:18p
   <h2 class="section-title">Nuestros pequeños grandes momentos</h2>
   <p class="intro">No hace falta que cada momento sea extraordinario. A veces, lo más lindo es simplemente estar juntos, reírnos y guardar una foto para recordar.</p>
   <div class="gallery" id="gallery">
-    <div class="photo" style="--rot:-1deg"><img src="images/foto-01.webp" alt="Un recuerdo juntos"><p>Una de nuestras primeras sonrisas ♡</p></div>
-    <div class="photo" style="--rot:1.2deg"><img src="images/foto-02.png" alt="Una salida juntos"><p>Compartiendo algo rico y una película</p></div>
-    <div class="photo" style="--rot:-.8deg"><img src="images/foto-03.png" alt="Un momento al aire libre"><p>Un día lindo, con vos más lindo todavía</p></div>
+    <div class="photo" style="--rot:-1deg"><img src="images/foto-01.jpg" alt="Un recuerdo juntos"><p>Una de nuestras primeras sonrisas ♡</p></div>
+    <div class="photo" style="--rot:1.2deg"><img src="images/foto-02.jpg" alt="Una salida juntos"><p>Compartiendo algo rico y una película</p></div>
+    <div class="photo" style="--rot:-.8deg"><img src="images/foto-03.webp" alt="Un momento al aire libre"><p>Un día lindo, con vos más lindo todavía</p></div>
     <div class="photo" style="--rot:1deg"><img src="images/foto-04.jpg" alt="Una selfie juntos"><p>Vos haciendo de cada salida un recuerdo</p></div>
-    <div class="photo" style="--rot:-1.3deg"><img src="images/foto-05.jpg" alt="Una foto juntos"><p>Mi compañera de aventuras</p></div>
+    <div class="photo" style="--rot:-1.3deg"><img src="images/foto-05.png" alt="Una foto juntos"><p>Mi compañera de aventuras</p></div>
     <div class="photo" style="--rot:.7deg"><img src="images/foto-06.png" alt="Una foto abrazados"><p>Esos momentos que quisiera pausar</p></div>
-    <div class="photo" style="--rot:-.6deg"><img src="images/foto-07.jpg" alt="Una foto cariñosa"><p>Tu risa siempre mejora mi día</p></div>
+    <div class="photo" style="--rot:-.6deg"><img src="images/foto-07.png" alt="Una foto cariñosa"><p>Tu risa siempre mejora mi día</p></div>
     <div class="photo" style="--rot:1.4deg"><img src="images/foto-08.jpg" alt="Un recuerdo especial"><p>Un abrazo que dice mucho</p></div>
     <div class="photo" style="--rot:-1deg"><img src="images/foto-09.jpg" alt="Una salida especial"><p>Juntos entre música y momentos inolvidables</p></div>
     <div class="photo" style="--rot:.6deg"><img src="images/foto-10.jpg" alt="Un momento divertido"><p>Y muchas más historias por vivir…</p></div>
-  </div>
-</section>
-
-<section class="section" id="cancion">
-  <h2 class="section-title">Una canción para vos</h2>
-  <p class="intro">Hay canciones que encuentran las palabras que a veces uno no sabe cómo decir. Esta me hizo pensar en vos. ♡</p>
-  <div class="music-card">
-    <div class="note">♫</div>
-    <h3>Bryan Adams</h3>
-    <p><em>(Everything I Do) I Do It for You</em></p>
-    <p>Un poquito de rock, muchos recuerdos y algo que quiero que sepas.</p>
-    <a class="music-link" href="https://www.youtube.com/results?search_query=Bryan+Adams+Everything+I+Do+I+Do+It+For+You+official+video" target="_blank" rel="noopener">Escuchar nuestra canción ♡</a>
-    <p class="music-foot">Una banda sonora para este pequeño recuerdo</p>
   </div>
 </section>
 
